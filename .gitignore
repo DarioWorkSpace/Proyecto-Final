@@ -1,0 +1,20 @@
+# Entornos virtuales y caché de Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+
+# Secretos y variables locales
+.env
+
+# Datos generados / persistencia local / registros
+chroma_db/
+logs/
+*.jsonl
+
+# Archivos temporales o de sistema
+.DS_Store
+Thumbs.db
