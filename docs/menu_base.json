@@ -1,0 +1,347 @@
+{
+  "titulo_menu": "Carta Completa Correlacionada — Detalle por Ingredientes (24 Platos)",
+  "platos": [
+    {
+      "id": "ent-01",
+      "nombre": "Crema de Zapallo Asado y Jengibre",
+      "categoria": "Entrada",
+      "ingredientes": [
+        "zapallo",
+        "cebolla",
+        "ajo",
+        "jengibre fresco",
+        "aceite de oliva",
+        "semillas de calabaza",
+        "sal"
+      ]
+    },
+    {
+      "id": "ent-02",
+      "nombre": "Ceviche Clásico de Reineta con Choclo y Camote",
+      "categoria": "Entrada",
+      "ingredientes": [
+        "reineta",
+        "jugo de limon",
+        "cebolla morada",
+        "cilantro",
+        "aji verde",
+        "camote",
+        "choclo",
+        "sal"
+      ]
+    },
+    {
+      "id": "ent-03",
+      "nombre": "Bruschetta con Pesto Tradicional de Albahaca y Nueces",
+      "categoria": "Entrada",
+      "ingredientes": [
+        "harina de trigo",
+        "tomate",
+        "albahaca",
+        "aceite de oliva",
+        "ajo",
+        "nueces",
+        "queso parmesano"
+      ]
+    },
+    {
+      "id": "ent-04",
+      "nombre": "Ensalada Tibia de Porotos Negros, Choclo y Palta",
+      "categoria": "Entrada",
+      "ingredientes": [
+        "porotos negros",
+        "choclo",
+        "palta",
+        "pimenton rojo",
+        "cebolla morada",
+        "cilantro",
+        "jugo de limon",
+        "aceite de oliva",
+        "comino"
+      ]
+    },
+    {
+      "id": "ent-05",
+      "nombre": "Camarones Salteados al Ajillo con Perejil",
+      "categoria": "Entrada",
+      "ingredientes": [
+        "camarones",
+        "ajo",
+        "mantequilla",
+        "aceite de oliva",
+        "perejil",
+        "jugo de limon",
+        "sal"
+      ]
+    },
+    {
+      "id": "ent-06",
+      "nombre": "Caprese de Tomate, Quesillo y Albahaca",
+      "categoria": "Entrada",
+      "ingredientes": [
+        "tomate",
+        "quesillo",
+        "albahaca",
+        "aceite de oliva",
+        "sal",
+        "pimienta"
+      ]
+    },
+    {
+      "id": "fon-01",
+      "nombre": "Bowl de Quinoa, Garbanzos Especiados y Palta",
+      "categoria": "Fondo",
+      "ingredientes": [
+        "quinoa",
+        "garbanzos",
+        "palta",
+        "pepino",
+        "tomate",
+        "espinaca",
+        "aceitunas",
+        "aceite de oliva",
+        "jugo de limon",
+        "comino"
+      ]
+    },
+    {
+      "id": "fon-02",
+      "nombre": "Salteado Oriental de Tofu y Vegetales con Arroz",
+      "categoria": "Fondo",
+      "ingredientes": [
+        "arroz",
+        "tofu firme",
+        "brocoli",
+        "pimenton rojo",
+        "zanahoria",
+        "cebollin",
+        "tamari sin gluten",
+        "jengibre fresco",
+        "aceite de sesamo"
+      ]
+    },
+    {
+      "id": "fon-03",
+      "nombre": "Lomo Saltado Tradicional con Papas y Arroz",
+      "categoria": "Fondo",
+      "ingredientes": [
+        "vacuno",
+        "cebolla morada",
+        "tomate",
+        "cilantro",
+        "salsa de soya convencional",
+        "vinagre",
+        "papas",
+        "arroz",
+        "aceite"
+      ]
+    },
+    {
+      "id": "fon-04",
+      "nombre": "Curry Cremoso de Lentejas y Leche de Coco con Arroz",
+      "categoria": "Fondo",
+      "ingredientes": [
+        "lentejas",
+        "leche de coco",
+        "tomate",
+        "cebolla",
+        "ajo",
+        "curcuma",
+        "comino",
+        "jengibre fresco",
+        "arroz"
+      ]
+    },
+    {
+      "id": "fon-05",
+      "nombre": "Pasta con Pollo y Salsa Alfredo",
+      "categoria": "Fondo",
+      "ingredientes": [
+        "harina de trigo",
+        "pollo",
+        "crema de leche",
+        "mantequilla",
+        "queso parmesano",
+        "ajo",
+        "pimienta"
+      ]
+    },
+    {
+      "id": "fon-06",
+      "nombre": "Tortilla Española de Papas, Espinaca y Cebolla",
+      "categoria": "Fondo",
+      "ingredientes": [
+        "huevo",
+        "papas",
+        "espinaca",
+        "cebolla",
+        "aceite de oliva",
+        "sal"
+      ]
+    },
+    {
+      "id": "fon-07",
+      "nombre": "Guiso de Garbanzos con Espinaca y Comino",
+      "categoria": "Fondo",
+      "ingredientes": [
+        "garbanzos",
+        "espinaca",
+        "tomate",
+        "ajo",
+        "cebolla",
+        "comino",
+        "pimenton dulce",
+        "aceite de oliva"
+      ]
+    },
+    {
+      "id": "fon-08",
+      "nombre": "Risotto Cremoso de Champiñones y Queso Parmesano",
+      "categoria": "Fondo",
+      "ingredientes": [
+        "arroz",
+        "champinones",
+        "cebolla",
+        "ajo",
+        "mantequilla",
+        "crema de leche",
+        "queso parmesano",
+        "aceite de oliva"
+      ]
+    },
+    {
+      "id": "fon-09",
+      "nombre": "Cazuela Marina de Choritos y Reineta con Papas",
+      "categoria": "Fondo",
+      "ingredientes": [
+        "choritos",
+        "reineta",
+        "papas",
+        "zapallo",
+        "choclo",
+        "cebolla",
+        "cilantro",
+        "ajo",
+        "sal"
+      ]
+    },
+    {
+      "id": "fon-10",
+      "nombre": "Salmón a la Plancha con Puré de Zapallo y Espinaca",
+      "categoria": "Fondo",
+      "ingredientes": [
+        "salmon",
+        "zapallo",
+        "espinaca",
+        "aceite de oliva",
+        "jugo de limon",
+        "ajo",
+        "sal"
+      ]
+    },
+    {
+      "id": "aco-01",
+      "nombre": "Arroz Pilaf con Almendras Tostadas y Perejil",
+      "categoria": "Acompañamiento",
+      "ingredientes": [
+        "arroz",
+        "almendras",
+        "perejil",
+        "cebolla",
+        "aceite de oliva",
+        "sal"
+      ]
+    },
+    {
+      "id": "aco-02",
+      "nombre": "Puré Rústico de Papas con Leche y Mantequilla",
+      "categoria": "Acompañamiento",
+      "ingredientes": [
+        "papas",
+        "ajo",
+        "mantequilla",
+        "leche",
+        "sal",
+        "pimienta"
+      ]
+    },
+    {
+      "id": "aco-03",
+      "nombre": "Vegetales Asados con Semillas de Girasol y Hierbas",
+      "categoria": "Acompañamiento",
+      "ingredientes": [
+        "brocoli",
+        "zanahoria",
+        "pimenton rojo",
+        "semillas de girasol",
+        "aceite de oliva",
+        "oregano",
+        "sal"
+      ]
+    },
+    {
+      "id": "aco-04",
+      "nombre": "Papas Doradas al Romero con Aceite de Oliva",
+      "categoria": "Acompañamiento",
+      "ingredientes": [
+        "papas",
+        "romero",
+        "ajo",
+        "aceite de oliva",
+        "sal"
+      ]
+    },
+    {
+      "id": "pos-01",
+      "nombre": "Pudín de Chía y Leche de Coco con Frutos Rojos",
+      "categoria": "Postre",
+      "ingredientes": [
+        "semillas de chia",
+        "leche de coco",
+        "arandanos",
+        "frambuesas",
+        "vainilla",
+        "sirope de agave"
+      ]
+    },
+    {
+      "id": "pos-02",
+      "nombre": "Brownie de Cacao y Mantequilla de Maní",
+      "categoria": "Postre",
+      "ingredientes": [
+        "harina de trigo",
+        "cacao",
+        "huevo",
+        "mantequilla",
+        "azucar",
+        "mantequilla de mani",
+        "chocolate amargo"
+      ]
+    },
+    {
+      "id": "pos-03",
+      "nombre": "Mousse Vegano de Cacao y Palta con Semillas de Calabaza",
+      "categoria": "Postre",
+      "ingredientes": [
+        "palta",
+        "cacao",
+        "leche de coco",
+        "sirope de agave",
+        "vainilla",
+        "semillas de calabaza"
+      ]
+    },
+    {
+      "id": "pos-04",
+      "nombre": "Parfait de Yogur Natural con Avena y Almendras",
+      "categoria": "Postre",
+      "ingredientes": [
+        "yogur",
+        "avena convencional",
+        "almendras",
+        "arandanos",
+        "miel"
+      ]
+    }
+  ]
+}
