@@ -38,6 +38,7 @@ def registrar_metrica_jsonl(
     tokens_salida: int,
     modelo: str,
     estado: str,
+    latencias_etapas_ms: dict[str, float] | None = None,
     extra: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Escribe una línea JSONL con metadatos técnicos (nunca guarda prompts ni secretos)."""
@@ -55,6 +56,11 @@ def registrar_metrica_jsonl(
         "tokens_total": int(tokens_entrada) + int(tokens_salida),
         "costo_estimado_usd": calcular_costo_estimado_usd(tokens_entrada, tokens_salida),
     }
+    if latencias_etapas_ms is not None:
+        registro["latencias_etapas_ms"] = {
+            etapa: round(float(valor), 2)
+            for etapa, valor in latencias_etapas_ms.items()
+        }
     if extra:
         registro["metadatos"] = extra
 

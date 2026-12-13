@@ -320,19 +320,27 @@ def ejecutar_consulta_cocina(
     ruta_log_metricas: str | Path = "logs/metricas.jsonl",
 ) -> ResultadoConsultaCocina:
     """Ejecuta el flujo completo de consulta culinaria con seguridad, RAG, menú y métricas."""
-    crono = Cronometro()
+    crono_total = Cronometro()
+    crono_etapa = Cronometro()
     modelo_nombre = estado_modelo()
 
     validacion = validar_consulta_usuario(consulta)
+    validacion_ms = crono_etapa.elapsed_ms()
+
     if not validacion.es_segura:
         registrar_metrica_jsonl(
             ruta_log_metricas,
             evento="consulta_cocina",
-            latencia_ms=crono.elapsed_ms(),
+            latencia_ms=crono_total.elapsed_ms(),
             tokens_entrada=estimar_tokens(consulta),
             tokens_salida=0,
             modelo=modelo_nombre,
             estado="bloqueada_seguridad",
+            latencias_etapas_ms={
+                "validacion": validacion_ms,
+                "rag": 0.0,
+                "evaluacion_y_llm": 0.0,
+            },
             extra={"motivo": validacion.motivo or "entrada_invalida"},
         )
         return ResultadoConsultaCocina(
@@ -347,11 +355,14 @@ def ejecutar_consulta_cocina(
     consulta_norm = normalizar_minusculas(consulta_limpia)
     restricciones = detectar_restricciones(consulta_norm)
 
+    crono_rag = Cronometro()
     fragmentos = _recuperar_reglas_seguras(consulta_limpia, config=config)
     fuentes = list(
         dict.fromkeys(str(f.get("fuente", "corpus")) for f in fragmentos if f.get("fuente"))
     )
+    rag_ms = crono_rag.elapsed_ms()
 
+    crono_eval = Cronometro()
     menu_path = Path(ruta_menu) if ruta_menu else RUTA_MENU_POR_DEFECTO
     platos_base = cargar_menu_base(menu_path)
     platos_eval = evaluar_platos_menu(platos_base, restricciones)
@@ -367,6 +378,7 @@ def ejecutar_consulta_cocina(
             "No fue posible validar que todos los platos citados correspondan al catálogo base "
             "verificado. Revisa los platos evaluados en el catálogo para evitar información no respaldada."
         )
+    evaluacion_y_llm_ms = crono_eval.elapsed_ms()
 
     tokens_in = sum(estimar_tokens(str(getattr(m, "content", ""))) for m in mensajes)
     tokens_out = estimar_tokens(texto_respuesta)
@@ -374,11 +386,16 @@ def ejecutar_consulta_cocina(
     registrar_metrica_jsonl(
         ruta_log_metricas,
         evento="consulta_cocina",
-        latencia_ms=crono.elapsed_ms(),
+        latencia_ms=crono_total.elapsed_ms(),
         tokens_entrada=tokens_in,
         tokens_salida=tokens_out,
         modelo=modelo_nombre,
         estado="ok",
+        latencias_etapas_ms={
+            "validacion": validacion_ms,
+            "rag": rag_ms,
+            "evaluacion_y_llm": evaluacion_y_llm_ms,
+        },
         extra={
             "restricciones_count": len(restricciones),
             "fuentes_count": len(fuentes),
