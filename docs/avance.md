@@ -21,4 +21,11 @@
   - **Validación RAG:** Indexación limpia de 5 documentos y 11 fragmentos con idempotencia verificada (0 agregados y 11 omitidos en segunda corrida) y pruebas de recuperación por consulta.
     - Comando de prueba ejecutado en consola:
       `python -c "from src.config import cargar_configuracion; from src.rag_store import indexar_corpus_idempotente, consultar_contexto; cfg = cargar_configuracion(); print('1ra vez:', indexar_corpus_idempotente(cfg)); print('2da vez:', indexar_corpus_idempotente(cfg)); print('Consulta:', consultar_contexto('intolerancia lactosa mariscos sin gluten', cfg))"`
-- **Siguiente paso:** Paso 2 — Pendiente de autorización del usuario.
+- **Paso 2 (Completado):**
+  - Cadena culinaria (`src/cadena_cocina.py`), prompts (`src/prompts.py`), cliente LLM con respaldo determinista explícito (`src/llm.py`), utilidades (`src/utilidades.py`) y métricas en `.jsonl` (`src/metricas.py`) sin exponer secretos.
+  - Prevención de *prompt injection* en entrada y filtrado de fragmentos RAG (`src/prevencion_prompt_inyection.py`), evaluación del catálogo de 24 platos (`apto`, `adaptable`, `no_apto`) y verificación de fundamentación contra el menú.
+- **Paso 3 (Completado):**
+  - Capa API en FastAPI (`api/main.py`) con endpoints `/salud`, `/menu` y `/consultas`, esquemas Pydantic (`api/esquemas.py`) y manejo uniforme de errores (`api/errores.py`) usando `HTTP_422_UNPROCESSABLE_CONTENT`.
+- **Paso 4 (Completado):**
+  - Suite automatizada con `pytest` (`tests/test_seguridad_y_nucleo.py` y `tests/test_api_endpoints.py`) cubriendo seguridad, evaluación de menú, fundamentación, registro de métricas y respuestas HTTP (`200`, `403`, `422`), con 8 pruebas en verde.
+- **Siguiente paso:** Hacer el commit de limpieza y bitácora en `main`, y realizar la verificación final frente a la rúbrica (`R1`–`R13`) y entrega del proyecto.

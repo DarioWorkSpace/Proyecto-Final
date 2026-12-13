@@ -44,7 +44,7 @@ def registrar_manejadores_error(app: FastAPI) -> None:
                 )
             )
         return construir_error(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             codigo="entrada_invalida",
             mensaje="Los datos enviados no cumplen con el formato requerido.",
             campos=campos_error,
