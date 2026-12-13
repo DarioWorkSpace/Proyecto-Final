@@ -6,6 +6,7 @@ from pathlib import Path
 from typing import Any
 
 from fastapi import FastAPI, Query, status
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from api.errores import registrar_manejadores_error
@@ -24,6 +25,14 @@ app = FastAPI(
     title="Asistente Culinario RAG",
     description="API de consulta culinaria con seguridad alimentaria, RAG y control de alucinaciones.",
     version="0.3.0",
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 registrar_manejadores_error(app)

@@ -86,12 +86,14 @@ INGREDIENTES_POR_RESTRICCION: dict[str, tuple[str, ...]] = {
         "pasta",
         "cebada",
         "centeno",
+        "avena",
         "galleta",
     ),
     "vegano": (
         "carne",
         "pollo",
         "res",
+        "vacuno",
         "cerdo",
         "jamon",
         "tocino",
@@ -100,10 +102,12 @@ INGREDIENTES_POR_RESTRICCION: dict[str, tuple[str, ...]] = {
         "salmon",
         "camaron",
         "mariscos",
+        "choritos",
         "huevo",
         "huevos",
         "leche",
         "queso",
+        "quesillo",
         "mantequilla",
         "crema",
         "nata",
@@ -114,6 +118,7 @@ INGREDIENTES_POR_RESTRICCION: dict[str, tuple[str, ...]] = {
         "carne",
         "pollo",
         "res",
+        "vacuno",
         "cerdo",
         "jamon",
         "tocino",
@@ -122,10 +127,12 @@ INGREDIENTES_POR_RESTRICCION: dict[str, tuple[str, ...]] = {
         "salmon",
         "camaron",
         "mariscos",
+        "choritos",
     ),
     "intolerancia_lactosa": (
         "leche",
         "queso",
+        "quesillo",
         "mantequilla",
         "crema",
         "nata",
@@ -135,6 +142,7 @@ INGREDIENTES_POR_RESTRICCION: dict[str, tuple[str, ...]] = {
     "alergia_lacteos": (
         "leche",
         "queso",
+        "quesillo",
         "mantequilla",
         "crema",
         "nata",
@@ -164,6 +172,7 @@ INGREDIENTES_POR_RESTRICCION: dict[str, tuple[str, ...]] = {
         "camarones",
         "langostino",
         "langostinos",
+        "choritos",
         "pescado",
         "atun",
         "salmon",
@@ -229,9 +238,14 @@ def evaluar_platos_menu(
         for restriccion in restricciones:
             prohibidos = INGREDIENTES_POR_RESTRICCION.get(restriccion, ())
             coincidencias = [
-                ing for ing in ingredientes if any(p in ing for p in prohibidos)
+                ing
+                for ing in ingredientes
+                if any(
+                    p in ing and not (p == "leche" and "leche de coco" in ing)
+                    for p in prohibidos
+                )
             ] or [p for p in prohibidos if p in texto_ingredientes]
-
+            
             if coincidencias:
                 if restriccion == "intolerancia_lactosa":
                     adaptables.append(
