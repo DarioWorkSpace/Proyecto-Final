@@ -122,5 +122,12 @@ uvicorn api.main:app --reload
 ## Observabilidad 
 Observabilidad (R12): cada consulta agrega una línea en logs/metricas.jsonl con timestamp, evento, estado, modelo, latencia_ms, latencias_etapas_ms (validacion, rag, evaluacion_y_llm), tokens_entrada, tokens_salida, tokens_total y costo_estimado_usd, sin exponer secretos.
 
+---------------------------------------------
+
+## Incorporación extra
+
+ **Interfaz web de Prueba (`demo.html`):** permite combinar restricciones dietéticas mediante checkboxes, generar o editar consultas, probar el bloqueo de seguridad y revisar el detalle de los 24 platos (requiere la API activa en `http://localhost:8000`).
+
+
 
 

@@ -29,3 +29,6 @@
 - **Paso 4 (Completado):**
   - Suite automatizada con `pytest` (`tests/test_seguridad_y_nucleo.py` y `tests/test_api_endpoints.py`) cubriendo seguridad, evaluación de menú, fundamentación, registro de métricas y respuestas HTTP (`200`, `403`, `422`), con 8 pruebas en verde.
 - **Siguiente paso:** Hacer el commit de limpieza y bitácora en `main`, y realizar la verificación final frente a la rúbrica (`R1`–`R13`) y entrega del proyecto.
+- **Interfaz y evaluación refinada:** se incorporó `demo.html` con selección múltiple por checkboxes y se ajustó `src/cadena_cocina.py` (`quesillo`, `choritos`, `vacuno`, `avena` y filtro para `"leche de coco"`), validado con `pytest` y desplegado con `docker compose up -d --build`.
+- **Estado Git:** commit `bb25ad2` aplicado en `main`.
+- **Pendiente para entrega:** actualizar `README.md` y `avance.md`, grabar el video demostrativo (máx. 5 min: demo, seguridad y `logs/metricas.jsonl`), enlazarlo en `README.md` y validar contra la rúbrica (`R1`–`R13`).
