@@ -2,7 +2,7 @@
 
 - **Dominio:** Asistente de recomendación culinaria con restricciones dietéticas, alérgenos y preferencias.
 - **Paso 0 (Completado):** Estructura de carpetas (`api/`, `docs/corpus/`, `src/`, `tests/`, `logs/`), `.gitignore`, `.env.example` y entorno virtual inicial.
-- **Paso 1 (En cierre / Validado):**
+- **Paso 1 (Completado y validado):**
   - **Arquitectura y módulos base (`src/`):**
     - `src/__init__.py`: define `src/` como paquete de Python para importaciones limpias (`from src...`).
     - `src/config.py`: centraliza rutas, configuración y variables del entorno en un único punto.
@@ -14,7 +14,7 @@
     - `alergenos_mani_frutos_secos_mariscos.md`: riesgos directos/ocultos y precauciones para maní, frutos secos, mariscos y pescados.
     - `sustituciones_y_tecnicas_cocina.md`: reemplazos prácticos de harinas/espesantes, salsas (como soya convencional por tamari sin gluten), aderezos y bases cremosas.
   - **Catálogo de menú (`docs/menu_base.json`, 24 platos):** Lista normalizada por ingredientes en minúsculas con opciones aptas y con interferencia para distintos perfiles:
-    - *Entradas:* Crema de Zapallo Asado y Jengibre; Ceviche Clásico de Reineta con Choclo y Camote; Bruschetta con Pesto Tradicional de Albahaca y Nueces; Ensalada Tibia de Porotos Negros, Choclo y Palta; Camarones Salteados al Ajillo con Perejil; Caprese de Tomate, Quesillo y Albahaca.
+    - *Entradas:* Crema de Zapallo Asado y Jengibre; Ceviche Clásico de Reineta con Choclo y Camote; Bruschetta con Pesto Tradicional de Albahaca y Nueces; Ensalada Tibia de Porotos Negros, Choclo y Palta; Camarones Salteados al Ajillo con Perejil; Caprese de Tomate, Quesillo y Albahaca[cite: 133].
     - *Fondos:* Bowl de Quinoa, Garbanzos Especiados y Palta; Salteado Oriental de Tofu y Vegetales con Arroz; Lomo Saltado Tradicional con Papas y Arroz; Curry Cremoso de Lentejas y Leche de Coco con Arroz; Pasta con Pollo y Salsa Alfredo; Tortilla Española de Papas, Espinaca y Cebolla; Guiso de Garbanzos con Espinaca y Comino; Risotto Cremoso de Champiñones y Queso Parmesano; Cazuela Marina de Choritos y Reineta con Papas; Salmón a la Plancha con Puré de Zapallo y Espinaca.
     - *Acompañamientos:* Arroz Pilaf con Almendras Tostadas y Perejil; Puré Rústico de Papas con Leche y Mantequilla; Vegetales Asados con Semillas de Girasol y Hierbas; Papas Doradas al Romero con Aceite de Oliva.
     - *Postres:* Pudín de Chía y Leche de Coco con Frutos Rojos; Brownie de Cacao y Mantequilla de Maní; Mousse Vegano de Cacao y Palta con Semillas de Calabaza; Parfait de Yogur Natural con Avena y Almendras.
@@ -28,7 +28,9 @@
   - Capa API en FastAPI (`api/main.py`) con endpoints `/salud`, `/menu` y `/consultas`, esquemas Pydantic (`api/esquemas.py`) y manejo uniforme de errores (`api/errores.py`) usando `HTTP_422_UNPROCESSABLE_CONTENT`.
 - **Paso 4 (Completado):**
   - Suite automatizada con `pytest` (`tests/test_seguridad_y_nucleo.py` y `tests/test_api_endpoints.py`) cubriendo seguridad, evaluación de menú, fundamentación, registro de métricas y respuestas HTTP (`200`, `403`, `422`), con 8 pruebas en verde.
-- **Siguiente paso:** Hacer el commit de limpieza y bitácora en `main`, y realizar la verificación final frente a la rúbrica (`R1`–`R13`) y entrega del proyecto.
-- **Interfaz y evaluación refinada:** se incorporó `demo.html` con selección múltiple por checkboxes y se ajustó `src/cadena_cocina.py` (`quesillo`, `choritos`, `vacuno`, `avena` y filtro para `"leche de coco"`), validado con `pytest` y desplegado con `docker compose up -d --build`.
-- **Estado Git:** commit `bb25ad2` aplicado en `main`.
-- **Pendiente para entrega:** actualizar `README.md` y `avance.md`, grabar el video demostrativo (máx. 5 min: demo, seguridad y `logs/metricas.jsonl`), enlazarlo en `README.md` y validar contra la rúbrica (`R1`–`R13`).
+- **Interfaz y evaluación refinada (Completado y subido en `bb25ad2`):**
+  - Se incorporó `demo.html` con selección múltiple por checkboxes y se ajustó `src/cadena_cocina.py` (`quesillo`, `choritos`, `vacuno`, `avena` y filtro para `"leche de coco"`), validado con `pytest` y desplegado con `docker compose up -d --build`.
+- **Documentación complementaria (En preparación):**
+  - Redacción de `docs/decisiones.md`, `docs/limitaciones.md`, `docs/matriz_riesgos.md`, `docs/matriz_pruebas.md`, `docs/api.md`, `docs/defensa.md` y `docs/demo_respaldo.md`, junto con actualización de `README.md` y esta bitácora.
+- **Pendiente para entrega:**
+  - Guardar y enlazar los documentos complementarios en `README.md`, grabar el video demostrativo (máx. 5 min: demo, seguridad y `logs/metricas.jsonl`), agregar el enlace del video en `README.md`, hacer el commit/push final en `main` y verificar contra la rúbrica (`R1`–`R13`).

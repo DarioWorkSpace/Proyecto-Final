@@ -53,3 +53,12 @@ def test_endpoint_consultas_flujos_valido_bloqueado_e_invalido(cliente: TestClie
     resp_bad = cliente.post("/consultas", json={"consulta": "   "})
     assert resp_bad.status_code == 422
     assert resp_bad.json()["codigo"] == "entrada_invalida"
+
+def test_endpoint_ruta_inexistente_devuelve_404(cliente: TestClient) -> None:
+    resp = cliente.get("/ruta-que-no-existe")
+    assert resp.status_code == 404
+
+
+def test_endpoint_consultas_metodo_no_permitido_devuelve_405(cliente: TestClient) -> None:
+    resp = cliente.get("/consultas")
+    assert resp.status_code == 405

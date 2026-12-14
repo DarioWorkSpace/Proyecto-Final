@@ -1,0 +1,37 @@
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: core_bloque38/Dockerfile
+    container_name: core38-asistente-culinario-api
+    ports:
+      - "8080:8000"
+    environment:
+      ENTORNO: desarrollo
+      MODELO: simulado
+      PERMITIR_RESPALDO: "1"
+      CHUNK_SIZE: "600"
+      CHUNK_OVERLAP: "80"
+      TOP_K: "4"
+    volumes:
+      - ./data/chroma_db:/app/chroma_db
+      - ./data/logs:/app/logs
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/salud', timeout=5)"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+
+  interfaz:
+    build:
+      context: ./interfaz
+      dockerfile: Dockerfile
+    container_name: core38-asistente-culinario-interfaz
+    ports:
+      - "8081:80"
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped

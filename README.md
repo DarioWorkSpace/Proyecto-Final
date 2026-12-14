@@ -21,12 +21,23 @@ Proyecto-Final/
 │   ├── llm.py           # Cliente Gemini con modo simulado / respaldo explícito
 │   ├── metricas.py      # Latencias por etapa, tokens, costo estimado y log JSONL
 │   └── utilidades.py    # Carga y normalización del menú base
+├── core_bloque34/       # Ficha de diseño funcional y verificadores del Bloque 34
+├── core_bloque36/       # Casos válidos/inválidos, cliente HTTP y registro de pruebas
+├── core_bloque38/       # Stack aislado (API :8080 / interfaz :8081), scripts y capturas
 ├── docs/
 │   ├── corpus/          # 5 documentos de reglas dietéticas y alérgenos (.md)
 │   ├── menu_base.json   # Catálogo normalizado de 24 platos
-│   └── avance.md        # Bitácora de avance del proyecto
+│   ├── avance.md        # Bitácora de avance del proyecto
+│   ├── decisiones.md    # Decisiones técnicas y de diseño
+│   ├── limitaciones.md  # Limitaciones explícitas del sistema
+│   ├── matriz_riesgos.md # Matriz de riesgos y mitigaciones
+│   ├── matriz_pruebas.md # Escenarios de prueba válidos, inválidos y de borde
+│   ├── revision_alcance.md # Alcance MVP/Gate 3 y exclusiones
+│   ├── api.md           # Referencia de endpoints, códigos HTTP y ejemplos
+│   ├── defensa.md       # Guion de defensa técnica y diapositivas
+│   └── demo_respaldo.md # Comandos y escenarios de respaldo para la demo
 ├── tests/               # Pruebas unitarias y de API con pytest
-├── logs/                # Registros de observabilidad en formato .jsonl
+├── demo.html            # Interfaz web de prueba con selección múltiple
 ├── Dockerfile
 ├── compose.yml
 └── requirements.txt
@@ -55,12 +66,12 @@ Cliente (POST /consultas)
 ```
 ---------------------------------------------
 
-## Flujo de una consulta
+## Detalles del Flujo de una consulta
 
 1. **Validación y seguridad de entrada:** la petición llega a `POST /consultas`, se valida con Pydantic y pasa por los controles anti-*prompt injection*. Si se rechaza, devuelve el error correspondiente y registra el evento bloqueado en `logs/*.jsonl`.
-2. **Detección de restricciones y recuperación RAG:** se identifican las restricciones dietéticas o alérgenos presentes en la consulta, se consultan los fragmentos relevantes en ChromaDB y se filtran posibles inyecciones en los chunks recuperados[cite: 16, 19].
-3. **Evaluación del catálogo y armado de prompts:** se evalúan los 24 platos del menú (`apto`, `adaptable` o `no_apto`) y se arman los mensajes de sistema y usuario con contexto delimitado[cite: 16, 19].
-4. **Generación y control de fundamentación:** se invoca el modelo configurando la respuesta o usando el respaldo determinista cuando corresponde, y se verifica que los platos mencionados estén respaldados por el catálogo evaluado[cite: 16, 19].
+2. **Detección de restricciones y recuperación RAG:** se identifican las restricciones dietéticas o alérgenos presentes en la consulta, se consultan los fragmentos relevantes en ChromaDB y se filtran posibles inyecciones en los chunks recuperados.
+3. **Evaluación del catálogo y armado de prompts:** se evalúan los 24 platos del menú (`apto`, `adaptable` o `no_apto`) y se arman los mensajes de sistema y usuario con contexto delimitado.
+4. **Generación y control de fundamentación:** se invoca el modelo configurando la respuesta o usando el respaldo determinista cuando corresponde, y se verifica que los platos mencionados estén respaldados por el catálogo evaluado.
 5. **Observabilidad y respuesta:** se registran latencias por etapa (`validacion`, `rag`, `evaluacion_y_llm`), latencia total, tokens de entrada/salida y costo estimado en `logs/*.jsonl`, y se devuelve la respuesta estructurada al cliente.
 
 ---------------------------------------------
@@ -127,6 +138,23 @@ Observabilidad (R12): cada consulta agrega una línea en logs/metricas.jsonl con
 ## Incorporación extra
 
  **Interfaz web de Prueba (`demo.html`):** permite combinar restricciones dietéticas mediante checkboxes, generar o editar consultas, probar el bloqueo de seguridad y revisar el detalle de los 24 platos (requiere la API activa en `http://localhost:8000`).
+
+ ---------------------------------------------
+
+## Video demostrativo (máx. 5 minutos)
+* **Enlace:** (pendiente de agregar al grabar)
+* **Contenido:** uso de `demo.html` / API con restricciones, bloqueo de seguridad y revisión de `logs/metricas.jsonl`.
+
+## Documentación
+* [Bitácora de avance](docs/avance.md)
+* [Decisiones técnicas](docs/decisiones.md)
+* [Limitaciones conocidas](docs/limitaciones.md)
+* [Matriz de riesgos](docs/matriz_riesgos.md)
+* [Matriz de pruebas](docs/matriz_pruebas.md)
+* [Referencia de API](docs/api.md)
+* [Guion de defensa](docs/defensa.md)
+* [Respaldo de demo](docs/demo_respaldo.md)
+* [Ficha de diseño funcional](core_bloque34/ficha_diseño_funcional.md)
 
 
 

@@ -1,0 +1,12 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.git/
+.env
+chroma_db/
+logs/
+core_bloque34/
+core_bloque36/
+core_bloque38/data/
