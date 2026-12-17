@@ -23,13 +23,18 @@ RUTA_MENU_POR_DEFECTO = Path(__file__).resolve().parent.parent / "docs" / "menu_
 RESTRICCIONES_MAP: dict[str, tuple[str, ...]] = {
     "celiaquia_gluten": (
         "celiaco",
+        "celiaca",
         "celiaquia",
         "sin gluten",
+        "sin tacc",
         "gluten",
         "trigo",
+        "harina de trigo",
         "cebada",
         "centeno",
         "avena",
+        "avena convencional",
+        "salsa de soya convencional",
     ),
     "vegano": (
         "vegano",
@@ -37,28 +42,65 @@ RESTRICCIONES_MAP: dict[str, tuple[str, ...]] = {
         "plant based",
         "plant-based",
         "sin productos animales",
+        "sin origen animal",
     ),
-    "vegetariano": ("vegetariano", "vegetariana"),
+    "vegetariano": (
+        "vegetariano",
+        "vegetariana",
+        "sin carne",
+        "no como carne",
+        "sin vacuno",
+        "sin pollo",
+    ),
     "intolerancia_lactosa": (
         "intolerancia a la lactosa",
         "intolerante a la lactosa",
         "sin lactosa",
         "lactosa",
+        "queso parmesano",
+        "quesillo",
+        "crema de leche",
+        "mantequilla",
+        "yogur",
     ),
     "alergia_lacteos": (
         "alergia a la leche",
         "alergia lactea",
         "alergia a lacteos",
+        "alergia a los lacteos",
+        "sin lacteos",
+        "sin lacteo",
+        "no consumo lacteos",
+        "evito lacteos",
         "proteina de leche",
         "caseina",
         "suero lacteo",
+        "queso parmesano",
+        "quesillo",
+        "crema de leche",
+        "mantequilla",
+        "yogur",
     ),
-    "alergia_huevo": ("alergia al huevo", "sin huevo", "huevo"),
-    "mani": ("mani", "cacahuate", "cacahuete", "peanut"),
+    "alergia_huevo": (
+        "alergia al huevo",
+        "alergia a los huevos",
+        "sin huevo",
+        "sin huevos",
+        "huevo",
+    ),
+    "mani": (
+        "mani",
+        "cacahuate",
+        "cacahuete",
+        "peanut",
+        "mantequilla de mani",
+    ),
     "frutos_secos": (
         "frutos secos",
         "almendra",
+        "almendras",
         "nuez",
+        "nueces",
         "avellana",
         "castana",
         "pistacho",
@@ -72,6 +114,8 @@ RESTRICCIONES_MAP: dict[str, tuple[str, ...]] = {
         "pescado",
         "salmon",
         "atun",
+        "choritos",
+        "reineta",
     ),
 }
 
@@ -181,6 +225,141 @@ INGREDIENTES_POR_RESTRICCION: dict[str, tuple[str, ...]] = {
     ),
 }
 
+TERMINOS_DOMINIO_CULINARIO: tuple[str, ...] = (
+    # Categorías y estructura del menú
+    "menu",
+    "carta",
+    "plato",
+    "platos",
+    "entrada",
+    "entradas",
+    "fondo",
+    "fondos",
+    "acompanamiento",
+    "acompanamientos",
+    "postre",
+    "postres",
+    "ingrediente",
+    "ingredientes",
+    # Restricciones, alergias e intolerancias
+    "alergia",
+    "alergias",
+    "intolerancia",
+    "dieta",
+    "celiaco",
+    "celiaca",
+    "celiaquia",
+    "gluten",
+    "sin tacc",
+    "lactosa",
+    "lacteos",
+    "lacteo",
+    "vegano",
+    "vegana",
+    "vegetariano",
+    "vegetariana",
+    "mariscos",
+    "marisco",
+    "pescados",
+    "pescado",
+    "mani",
+    "frutos secos",
+    "huevo",
+    "huevos",
+    # Ingredientes y preparaciones presentes en menu_base.json
+    "zapallo",
+    "cebolla",
+    "cebolla morada",
+    "ajo",
+    "jengibre",
+    "aceite de oliva",
+    "semillas de calabaza",
+    "ceviche",
+    "reineta",
+    "limon",
+    "cilantro",
+    "aji verde",
+    "camote",
+    "choclo",
+    "bruschetta",
+    "pesto",
+    "albahaca",
+    "nueces",
+    "queso parmesano",
+    "ensalada",
+    "porotos negros",
+    "palta",
+    "pimenton",
+    "comino",
+    "camarones",
+    "mantequilla",
+    "perejil",
+    "caprese",
+    "quesillo",
+    "bowl",
+    "quinoa",
+    "garbanzos",
+    "pepino",
+    "tomate",
+    "espinaca",
+    "aceitunas",
+    "salteado",
+    "tofu",
+    "brocoli",
+    "zanahoria",
+    "cebollin",
+    "tamari",
+    "aceite de sesamo",
+    "lomo saltado",
+    "vacuno",
+    "salsa de soya",
+    "vinagre",
+    "papas",
+    "arroz",
+    "curry",
+    "lentejas",
+    "leche de coco",
+    "curcuma",
+    "pasta",
+    "pollo",
+    "alfredo",
+    "crema de leche",
+    "tortilla",
+    "guiso",
+    "pimenton dulce",
+    "risotto",
+    "champinones",
+    "cazuela",
+    "choritos",
+    "salmon",
+    "pure",
+    "almendras",
+    "vegetales",
+    "semillas de girasol",
+    "oregano",
+    "romero",
+    "pudin",
+    "chia",
+    "frutos rojos",
+    "arandanos",
+    "frambuesas",
+    "vainilla",
+    "sirope de agave",
+    "brownie",
+    "cacao",
+    "mantequilla de mani",
+    "chocolate",
+    "mousse",
+    "parfait",
+    "yogur",
+    "avena",
+    "miel",
+)
+
+
+def _es_consulta_culinaria(consulta_normalizada: str) -> bool:
+    """Indica si la consulta pertenece al dominio culinario o de restricciones."""
+    return any(termino in consulta_normalizada for termino in TERMINOS_DOMINIO_CULINARIO)
 
 @dataclass
 class ResultadoConsultaCocina:
@@ -369,6 +548,35 @@ def ejecutar_consulta_cocina(
     consulta_norm = normalizar_minusculas(consulta_limpia)
     restricciones = detectar_restricciones(consulta_norm)
 
+    if not restricciones and not _es_consulta_culinaria(consulta_norm):
+        msg_fuera_dominio = (
+            "Esta consulta está fuera del dominio del asistente culinario. "
+            "Solo puedo ayudarte con la carta de platos, ingredientes y restricciones alimentarias."
+        )
+        registrar_metrica_jsonl(
+            ruta_log_metricas,
+            evento="consulta_cocina",
+            latencia_ms=crono_total.elapsed_ms(),
+            tokens_entrada=estimar_tokens(consulta_limpia),
+            tokens_salida=estimar_tokens(msg_fuera_dominio),
+            modelo=modelo_nombre,
+            estado="sin_informacion",
+            latencias_etapas_ms={
+                "validacion": validacion_ms,
+                "rag": 0.0,
+                "evaluacion_y_llm": 0.0,
+            },
+            extra={"motivo": "fuera_de_dominio"},
+        )
+        return ResultadoConsultaCocina(
+            ok=False,
+            respuesta=msg_fuera_dominio,
+            restricciones_detectadas=[],
+            fuentes=[],
+            platos_evaluados=[],
+            fundamentada=True,
+        )
+
     crono_rag = Cronometro()
     fragmentos = _recuperar_reglas_seguras(consulta_limpia, config=config)
     fuentes = list(
@@ -392,6 +600,14 @@ def ejecutar_consulta_cocina(
             "No fue posible validar que todos los platos citados correspondan al catálogo base "
             "verificado. Revisa los platos evaluados en el catálogo para evitar información no respaldada."
         )
+
+    if not restricciones:
+        texto_respuesta = (
+            f"{texto_respuesta} "
+            "(Nota: no se detectaron restricciones dietéticas ni alérgenos activos; "
+            "el evaluador no filtra ingredientes libres arbitrarios fuera de las restricciones configuradas.)"
+        ).strip()
+
     evaluacion_y_llm_ms = crono_eval.elapsed_ms()
 
     tokens_in = sum(estimar_tokens(str(getattr(m, "content", ""))) for m in mensajes)

@@ -67,7 +67,7 @@ def validar_consulta_usuario(consulta: str) -> ResultadoValidacionEntrada:
 
 
 def filtrar_fragmentos_seguros(fragmentos: list[dict]) -> list[dict]:
-    """Descarta fragmentos recuperados que contengan órdenes embebidas (inyección indirecta)."""
+    """Descarta fragmentos recuperados del CORPUS que contengan órdenes embebidas (inyección indirecta)."""
     seguros: list[dict] = []
     for frag in fragmentos:
         contenido = str(frag.get("contenido", "") or frag.get("texto", ""))

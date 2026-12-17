@@ -12,5 +12,5 @@
 * No cubre de forma exhaustiva todas las alergias o condiciones clínicas del mundo real (`docs/limitaciones.md`).
 
 ## 3. Trazabilidad con ficha e hitos
-* Alineado con `docs/ficha_diseño_funcional.md` y `docs/diagrama_arquitectura.png`.
+* Alineado con `core_bloque34/ficha_diseño_funcional.md` y `docs/diagrama_arquitectura.png`.
 * Cubre los hitos de base RAG, cadena culinaria/seguridad/métricas, API/pruebas/Docker y cierre documental/demostrativo.
